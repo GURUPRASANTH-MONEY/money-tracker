@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f6ff;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+        input {
+            width: 100%;
+            border: none;
+            text-align: center;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .total {
+            font-size: 18px;
+            margin-top: 15px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<h2>💰 Money Tracking App</h2>
+
+<table id="moneyTable">
+    <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Amount</th>
+    </tr>
+</table>
+
+<button onclick="addRow()">➕ Add Row</button>
+
+<div class="total">
+    Total Amount: ₹ <span id="total">0</span>
+</div>
+
+<script>
+function addRow() {
+    let table = document.getElementById("moneyTable");
+    let row = table.insertRow();
+
+    for (let i = 0; i < 3; i++) {
+        let cell = row.insertCell();
+        let input = document.createElement("input");
+        input.type = i === 2 ? "number" : "text";
+        input.oninput = calculateTotal;
+        cell.appendChild(input);
+    }
+}
+
+function calculateTotal() {
+    let total = 0;
+    let table = document.getElementById("moneyTable");
+
+    for (let i = 1; i < table.rows.length; i++) {
+        let amount = table.rows[i].cells[2].children[0].value;
+        total += Number(amount) || 0;
+    }
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
